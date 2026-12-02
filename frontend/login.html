@@ -1,0 +1,143 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | PetCare</title>
+
+    <link rel="stylesheet" href="login.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+
+    <main class="login-container">
+
+        <section class="login-visual">
+            <div class="visual-content">
+
+                <div class="brand">
+                    <div class="brand-icon">
+                        <i class="fa-solid fa-paw"></i>
+                    </div>
+                    <div>
+                        <h1>PetCare</h1>
+                        <span>Gestão Veterinária</span>
+                    </div>
+                </div>
+
+                <div class="visual-text">
+                    <span class="visual-label">CUIDADO E ORGANIZAÇÃO</span>
+                    <h2>Uma gestão mais simples para quem cuida.</h2>
+                    <p>
+                        Organize os tutores, acompanhe os pets e
+                        gerencie os atendimentos da sua clínica
+                        em um só lugar.
+                    </p>
+                </div>
+
+                <div class="paw-decoration paw-one">
+                    <i class="fa-solid fa-paw"></i>
+                </div>
+
+                <div class="paw-decoration paw-two">
+                    <i class="fa-solid fa-paw"></i>
+                </div>
+
+                <div class="visual-footer">
+                    <i class="fa-solid fa-heart"></i>
+                    Organização e cuidado em cada atendimento.
+                </div>
+
+            </div>
+        </section>
+
+        <section class="login-content">
+
+            <div class="login-box">
+
+                <div class="mobile-brand">
+                    <div class="brand-icon">
+                        <i class="fa-solid fa-paw"></i>
+                    </div>
+                    <div>
+                        <h1>PetCare</h1>
+                        <span>Gestão Veterinária</span>
+                    </div>
+                </div>
+
+                <div class="login-heading">
+                    <span class="eyebrow">ACESSO AO SISTEMA</span>
+                    <h2>Bem-vindo!</h2>
+                    <p>Entre com seus dados para acessar o PetCare.</p>
+                </div>
+
+                <form id="formLogin">
+
+                    <div class="form-group">
+                        <label for="email">E-mail</label>
+
+                        <div class="input-wrapper">
+                            <i class="fa-regular fa-envelope"></i>
+                            <input
+                                type="email"
+                                id="email"
+                                placeholder="Digite seu e-mail"
+                                required
+                                autocomplete="email"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="senha">Senha</label>
+
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-lock"></i>
+                            <input
+                                type="password"
+                                id="senha"
+                                placeholder="Digite sua senha"
+                                required
+                                autocomplete="current-password"
+                            >
+                            <button
+                                type="button"
+                                id="mostrarSenha"
+                                class="password-toggle"
+                                aria-label="Mostrar senha"
+                            >
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <p id="mensagemLogin" class="feedback"></p>
+
+                    <button type="submit" id="btnLogin" class="btn-login">
+                        Entrar no sistema
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                </form>
+
+                <div class="login-footer">
+                    <i class="fa-solid fa-shield-heart"></i>
+                    <span>PetCare · Sistema de Gestão Veterinária</span>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="login.js"></script>
+
+</body>
+</html>
+```

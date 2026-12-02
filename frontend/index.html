@@ -1,0 +1,483 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetCare</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+
+    <div id="sistema" class="app">
+
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-icon"><i class="fa-solid fa-paw"></i></div>
+                <div>
+                    <strong>PetCare</strong>
+                    <small>Gestão Veterinária</small>
+                </div>
+            </div>
+
+            <div class="sidebar-label">MENU PRINCIPAL</div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-page="inicio">
+                    <i class="fa-solid fa-house"></i> Início
+                </button>
+                <button class="nav-item" data-page="tutores">
+                    <i class="fa-solid fa-users"></i> Tutores
+                </button>
+                <button class="nav-item" data-page="pets">
+                    <i class="fa-solid fa-paw"></i> Pets
+                </button>
+                <button class="nav-item" data-page="agendamentos">
+                    <i class="fa-regular fa-calendar-check"></i> Agendamentos
+                </button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-help">
+                    <i class="fa-solid fa-heart"></i>
+                    <strong>PetCare</strong>
+                    <p>Organização e cuidado em cada atendimento.</p>
+                </div>
+
+                <button type="button" id="btnSairSidebar" class="logout-button">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Sair do sistema</span>
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button id="menuToggle" class="menu-toggle">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div>
+                        <span class="topbar-caption">SISTEMA DE GESTÃO</span>
+                        <h2 id="tituloPagina">Visão geral</h2>
+                    </div>
+                </div>
+
+                <div class="user-area">
+                    <div class="user-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div class="user-info">
+                        <strong id="nomeUsuario">Usuário</strong>
+                        <small>Usuário cadastrado</small>
+                    </div>
+                    <button type="button" id="btnSair" class="btn-outline" title="Sair do sistema">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        Sair
+                    </button>
+                </div>
+            </header>
+
+            <div class="page-container">
+
+                <!-- INÍCIO -->
+                <section id="pagina-inicio" class="page active">
+
+                    <div class="welcome-banner">
+                        <div>
+                            <span>PAINEL PRINCIPAL</span>
+                            <h1>Olá, <span id="nomeBoasVindas">Usuário</span>!</h1>
+                            <p>Veja como está a rotina da sua clínica hoje.</p>
+                        </div>
+                        <div class="welcome-icon">
+                            <i class="fa-solid fa-paw"></i>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon pink"><i class="fa-solid fa-users"></i></div>
+                            <div>
+                                <span>Total de tutores</span>
+                                <h2 id="totalTutores">0</h2>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon purple"><i class="fa-solid fa-paw"></i></div>
+                            <div>
+                                <span>Pets cadastrados</span>
+                                <h2 id="totalPets">0</h2>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon orange"><i class="fa-regular fa-calendar-check"></i></div>
+                            <div>
+                                <span>Agendamentos</span>
+                                <h2 id="totalAgendamentos">0</h2>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-card dashboard-card">
+                        <div class="section-heading">
+                            <div>
+                                <span class="eyebrow">ACOMPANHAMENTO</span>
+                                <h3>Próximos atendimentos</h3>
+                            </div>
+                            <button class="btn-outline" onclick="abrirPagina('agendamentos')">
+                                Ver todos <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+
+                        <div id="resumoAgendamentos" class="table-responsive">
+                            <div class="empty-state">
+                                <i class="fa-regular fa-calendar"></i>
+                                <p>Nenhum atendimento cadastrado.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="quick-actions">
+                        <h3>Acesso rápido</h3>
+                        <div class="quick-grid">
+                            <button onclick="abrirPagina('tutores')">
+                                <i class="fa-solid fa-user-plus"></i>
+                                <span>Novo tutor</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                            <button onclick="abrirPagina('pets')">
+                                <i class="fa-solid fa-paw"></i>
+                                <span>Novo pet</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                            <button onclick="abrirPagina('agendamentos')">
+                                <i class="fa-solid fa-calendar-plus"></i>
+                                <span>Novo agendamento</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- TUTORES -->
+                <section id="pagina-tutores" class="page">
+
+                    <div class="page-intro">
+                        <div>
+                            <span class="eyebrow">CADASTROS</span>
+                            <h2>Gerenciamento de tutores</h2>
+                            <p>Cadastre, consulte e atualize os dados dos responsáveis pelos pets.</p>
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <div class="section-heading">
+                            <div>
+                                <h3 id="tituloFormTutor">Cadastrar tutor</h3>
+                                <p>Preencha os dados do responsável.</p>
+                            </div>
+                        </div>
+
+                        <form id="formTutor" class="form-grid">
+                            <input type="hidden" id="tutorId">
+
+                            <div class="form-group">
+                                <label>Nome completo *</label>
+                                <input id="tutorNome" required placeholder="Nome do tutor">
+                            </div>
+                            <div class="form-group">
+                                <label>CPF *</label>
+                                <input id="tutorCpf" required maxlength="14" placeholder="000.000.000-00">
+                            </div>
+                            <div class="form-group">
+                                <label>E-mail</label>
+                                <input type="email" id="tutorEmail" placeholder="email@exemplo.com">
+                            </div>
+                            <div class="form-group">
+                                <label>Telefone *</label>
+                                <input id="tutorTelefone" required placeholder="(00) 00000-0000">
+                            </div>
+                            <div class="form-group full">
+                                <label>Endereço</label>
+                                <input id="tutorEndereco" placeholder="Rua, número, bairro e cidade">
+                            </div>
+
+                            <div class="form-actions full">
+                                <button type="button" class="btn-outline hidden" id="cancelarTutor">Cancelar edição</button>
+                                <button type="submit" class="btn-primary" id="btnSalvarTutor">
+                                    <i class="fa-solid fa-plus"></i> Salvar tutor
+                                </button>
+                            </div>
+                        </form>
+
+                        <p id="mensagemTutor" class="feedback"></p>
+                    </div>
+
+                    <div class="content-card">
+                        <div class="section-heading list-heading">
+                            <div>
+                                <h3>Tutores cadastrados</h3>
+                                <p>Consulte e gerencie os registros.</p>
+                            </div>
+                            <div class="search-box">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input id="buscaTutor" placeholder="Buscar tutor...">
+                                <button id="btnBuscarTutor">Buscar</button>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>CPF</th>
+                                        <th>Telefone</th>
+                                        <th>E-mail</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="listaTutores">
+                                    <tr><td colspan="5">Carregando...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- PETS -->
+                <section id="pagina-pets" class="page">
+
+                    <div class="page-intro">
+                        <div>
+                            <span class="eyebrow">CADASTROS</span>
+                            <h2>Gerenciamento de pets</h2>
+                            <p>Registre os animais e associe cada um ao seu tutor.</p>
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <div class="section-heading">
+                            <div>
+                                <h3>Cadastrar novo pet</h3>
+                                <p>Informe os dados do animal.</p>
+                            </div>
+                        </div>
+
+                        <form id="formPet" class="form-grid">
+                            <div class="form-group">
+                                <label>Nome do pet *</label>
+                                <input id="petNome" required placeholder="Nome do animal">
+                            </div>
+                            <div class="form-group">
+                                <label>Tutor responsável *</label>
+                                <select id="petTutor" required>
+                                    <option value="">Selecione um tutor</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Espécie *</label>
+                                <select id="petEspecie" required>
+                                    <option value="">Selecione</option>
+                                    <option value="Cachorro">Cachorro</option>
+                                    <option value="Gato">Gato</option>
+                                    <option value="Ave">Ave</option>
+                                    <option value="Réptil">Réptil</option>
+                                    <option value="Outro">Outro</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Raça</label>
+                                <input id="petRaca" placeholder="Raça do animal">
+                            </div>
+                            <div class="form-group">
+                                <label>Sexo *</label>
+                                <select id="petSexo" required>
+                                    <option value="">Selecione</option>
+                                    <option value="Macho">Macho</option>
+                                    <option value="Fêmea">Fêmea</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Data de nascimento</label>
+                                <input type="date" id="petNascimento">
+                            </div>
+                            <div class="form-group full">
+                                <label>Observações</label>
+                                <textarea id="petObservacoes" rows="3" placeholder="Informações adicionais sobre o pet"></textarea>
+                            </div>
+                            <div class="form-actions full">
+                                <button type="submit" class="btn-primary" id="btnSalvarPet">
+                                    <i class="fa-solid fa-plus"></i> Cadastrar pet
+                                </button>
+                            </div>
+                        </form>
+
+                        <p id="mensagemPet" class="feedback"></p>
+                    </div>
+
+                    <div class="content-card">
+                        <div class="section-heading">
+                            <div>
+                                <h3>Pets cadastrados</h3>
+                                <p>Animais registrados na clínica.</p>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Pet</th>
+                                        <th>Espécie</th>
+                                        <th>Raça</th>
+                                        <th>Sexo</th>
+                                        <th>Tutor</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="listaPets">
+                                    <tr><td colspan="6">Carregando...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- AGENDAMENTOS -->
+                <section id="pagina-agendamentos" class="page">
+
+                    <div class="page-intro">
+                        <div>
+                            <span class="eyebrow">ATENDIMENTOS</span>
+                            <h2>Gerenciamento de agendamentos</h2>
+                            <p>Organize as consultas e acompanhe os atendimentos da clínica.</p>
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <div class="section-heading">
+                            <div>
+                                <h3>Novo agendamento</h3>
+                                <p>Associe uma consulta a um pet cadastrado.</p>
+                            </div>
+                        </div>
+
+                        <form id="formAgendamento" class="form-grid">
+                            <div class="form-group">
+                                <label>Pet *</label>
+                                <select id="agendamentoPet" required>
+                                    <option value="">Selecione um pet</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Data e horário *</label>
+                                <input type="datetime-local" id="agendamentoData" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Motivo da consulta *</label>
+                                <input id="agendamentoMotivo" required placeholder="Ex.: Consulta de rotina">
+                            </div>
+                            <div class="form-group">
+                                <label>Status</label>
+                                <select id="agendamentoStatus">
+                                    <option value="Agendado">Agendado</option>
+                                    <option value="Confirmado">Confirmado</option>
+                                    <option value="Concluído">Concluído</option>
+                                    <option value="Cancelado">Cancelado</option>
+                                </select>
+                            </div>
+                            <div class="form-group full">
+                                <label>Observações</label>
+                                <textarea id="agendamentoObservacoes" rows="3" placeholder="Observações sobre o atendimento"></textarea>
+                            </div>
+                            <div class="form-actions full">
+                                <button type="submit" class="btn-primary" id="btnSalvarAgendamento">
+                                    <i class="fa-solid fa-calendar-plus"></i> Criar agendamento
+                                </button>
+                            </div>
+                        </form>
+
+                        <p id="mensagemAgendamento" class="feedback"></p>
+                    </div>
+
+                    <div class="content-card">
+                        <div class="section-heading">
+                            <div>
+                                <h3>Agenda da clínica</h3>
+                                <p>Agendamentos organizados por mês.</p>
+                            </div>
+                        </div>
+
+                        <div id="listaAgendamentos">
+                            <div class="empty-state">
+                                <i class="fa-regular fa-calendar"></i>
+                                <p>Carregando agendamentos...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </section>
+
+            </div>
+
+            <footer class="main-footer">
+                PetCare © 2026 · Sistema de Gestão Veterinária
+            </footer>
+
+        </main>
+    </div>
+
+    <!-- MODAL DE EDIÇÃO -->
+    <div id="modalData" class="modal hidden">
+        <div class="modal-content">
+            <button class="modal-close" onclick="fecharModal()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <span class="eyebrow">ATUALIZAÇÃO</span>
+            <h3>Alterar agendamento</h3>
+            <p>Escolha a nova data e horário da consulta.</p>
+
+            <form id="formEditarData">
+                <input type="hidden" id="editarAgendamentoId">
+
+                <div class="form-group">
+                    <label>Nova data e horário</label>
+                    <input type="datetime-local" id="editarAgendamentoData" required>
+                </div>
+
+                <button type="submit" class="btn-primary">Salvar alteração</button>
+            </form>
+
+            <p id="mensagemEditarData" class="feedback"></p>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+
+    <script>
+        function sairDoSistema() {
+            localStorage.removeItem('usuario');
+            localStorage.removeItem('nomeUsuario');
+
+            window.location.replace('login.html');
+        }
+
+        document.getElementById('btnSair').addEventListener('click', sairDoSistema);
+        document.getElementById('btnSairSidebar').addEventListener('click', sairDoSistema);
+    </script>
+
+</body>
+</html>
